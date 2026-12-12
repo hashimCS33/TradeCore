@@ -1,0 +1,1 @@
+import{t as e}from"./home-DtN_NFsk.js";import{D as t}from"./index-GGOjN2ZL.js";var n=t();function r(){return(0,n.jsxs)(`div`,{className:`home-stage`,style:{pointerEvents:`none`},children:[(0,n.jsx)(`div`,{className:`home-glow`}),(0,n.jsx)(`div`,{style:{transform:`perspective(1800px) rotateY(11deg) rotateX(3deg) skewX(3deg)`},children:(0,n.jsx)(e,{})})]})}export{r as default};

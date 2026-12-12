@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CodeVerseTrade.Api/CodeVerseTrade.Api.csproj" />
+    <Project Path="src/CodeVerseTrade.Application/CodeVerseTrade.Application.csproj" />
+    <Project Path="src/CodeVerseTrade.Domain/CodeVerseTrade.Domain.csproj" />
+    <Project Path="src/CodeVerseTrade.Infrastructure/CodeVerseTrade.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/CodeVerseTrade.IntegrationTests/CodeVerseTrade.IntegrationTests.csproj" />
+    <Project Path="tests/CodeVerseTrade.UnitTests/CodeVerseTrade.UnitTests.csproj" />
+  </Folder>
+</Solution>

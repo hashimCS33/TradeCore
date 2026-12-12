@@ -1,0 +1,270 @@
+@import "tailwindcss";
+
+@theme {
+  /* Nahrain Modern (Refined Direction C) Brand & Accents */
+  --color-primary: #1D5BE0;
+  --color-primary-hover: #1749B8;
+  --color-primary-ink: #FFFFFF;
+  --color-primary-soft: #E8F0FE;
+  --color-primary-fill: #1D5BE0;
+  --color-danger-fill: #BE123C;
+
+  /* Light Workspace Surfaces (Default) */
+  --color-canvas: #F4F7FD;
+  --color-surface: #FFFFFF;
+  --color-surface-sub: #F6F8FD;
+  --color-border: #DDE4F1;
+  --color-border-strong: #C2CDE3;
+  --color-ink: #0F1B3D;
+  --color-ink-2: #33415E;
+  --color-muted: #4F5B78;
+
+  /* Cedar Navy Horizontal Navigation Bar */
+  --color-rail: #0A0F1C;
+  --color-rail-surface: #151E31;
+  --color-rail-ink: #F1F4FB;
+  --color-rail-muted: #A3AFC6;
+  --color-rail-kbd-bg: #1F2A42;
+  --color-rail-kbd-ink: #E2E8F0;
+  --color-rail-iqd-bg: #162E47;
+  --color-rail-iqd-ink: #7DD3FC;
+  --color-rail-usd-bg: #11332E;
+  --color-rail-usd-ink: #6EE7B7;
+
+  /* Semantic Status (WCAG 2.2 AA) */
+  --color-ok: #047857;
+  --color-ok-soft: #ECFDF5;
+  --color-warn: #B45309;
+  --color-warn-soft: #FEF3C7;
+  --color-danger: #BE123C;
+  --color-danger-soft: #FFF1F2;
+
+  /* Strict Separate Currency Badges */
+  --color-iqd-bg: #DEF4F8;
+  --color-iqd-ink: #0B6675;
+  --color-usd-bg: #E8F0FE;
+  --color-usd-ink: #1749B8;
+
+  /* Chart Tokens */
+  --color-chart-grid: #E2E8F4;
+  --color-chart-text: #33415E;
+  --color-chart-iqd: #0E8FA3;
+  --color-chart-usd: #2F6BF0;
+
+  /* Toast */
+  --color-toast-bg: #0F172A;
+  --color-toast-ink: #FFFFFF;
+
+  /* Typography */
+  --font-heading: 'Cairo', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --font-body: 'Cairo', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --font-num: 'IBM Plex Mono', 'IBM Plex Sans Arabic', monospace;
+
+  /* Radii & Shadows */
+  --radius-panel: 16px;
+  --radius-control: 10px;
+  --shadow-card: 0 1px 2px rgba(15, 27, 61, 0.05), 0 10px 28px -18px rgba(15, 27, 61, 0.18);
+  --shadow-elevated: 0 28px 70px -20px rgba(5, 10, 25, 0.45);
+}
+
+:root {
+  --rail-border: rgba(255, 255, 255, 0.1);
+  --rail-active-kbd-bg: rgba(12, 17, 29, 0.45);
+  --chart-area-opacity: 0.22;
+}
+
+@media screen {
+  html.dark {
+    color-scheme: dark;
+    --color-canvas: #070B15;
+    --color-surface: #0F1626;
+    --color-surface-sub: #151E31;
+    --color-border: #222C43;
+    --color-border-strong: #33415E;
+    --color-ink: #F5F7FC;
+    --color-ink-2: #C6CEDF;
+    --color-muted: #97A3BA;
+    --color-rail: #0A0F1C;
+    --color-rail-surface: #151E31;
+    --color-primary: #7AAAFF;
+    --color-primary-hover: #1D4ED8;
+    --color-primary-fill: #2563EB;
+    --color-primary-ink: #FFFFFF;
+    --color-primary-soft: rgba(59, 130, 246, 0.16);
+    --color-ok: #3FD3A0;
+    --color-ok-soft: rgba(16, 185, 129, 0.15);
+    --color-warn: #FFB168;
+    --color-warn-soft: rgba(236, 138, 60, 0.16);
+    --color-danger: #FF8FA6;
+    --color-danger-soft: rgba(244, 63, 94, 0.15);
+    --color-iqd-bg: rgba(37, 188, 208, 0.16);
+    --color-iqd-ink: #6FE0EF;
+    --color-usd-bg: rgba(59, 130, 246, 0.18);
+    --color-usd-ink: #9BC0FF;
+    --color-chart-grid: #1F2940;
+    --color-chart-text: #C6CEDF;
+    --color-chart-iqd: #25BCD0;
+    --color-chart-usd: #4D8DF6;
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 18px 40px -24px rgba(0, 0, 0, 0.8);
+    --shadow-elevated: 0 32px 80px -20px rgba(0, 0, 0, 0.8);
+    --chart-area-opacity: 0.3;
+  }
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 13.5px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+.num {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+  display: inline-block;
+}
+
+.skip-link {
+  position: absolute;
+  top: -48px;
+  right: 16px;
+  z-index: 100;
+  background: var(--color-primary-fill);
+  color: var(--color-primary-ink);
+  padding: 8px 14px;
+  border-radius: 7px;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  top: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@page {
+  size: A4 portrait;
+  margin: 12mm;
+}
+
+@media print {
+  html,
+  html.dark,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    max-width: none !important;
+    overflow: visible !important;
+    height: auto !important;
+  }
+
+  * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .print-hide,
+  .skip-link,
+  #appSidebar,
+  #appTopbar,
+  #mobileMenuPanel,
+  #mobileOverlay,
+  #toastBanner {
+    display: none !important;
+  }
+
+  body:has(.print-document-dialog) #root {
+    display: none !important;
+  }
+
+  .print-document-dialog {
+    position: static !important;
+    inset: auto !important;
+    transform: none !important;
+    /* Tailwind centres dialogs with `translate`; the minifier folds a plain override away. */
+    --tw-translate-x: 0 !important;
+    --tw-translate-y: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    height: auto !important;
+    overflow: visible !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .print-document-body,
+  .overflow-x-auto,
+  .overflow-y-auto {
+    overflow: visible !important;
+    max-height: none !important;
+  }
+
+  main,
+  #main-content {
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    page-break-inside: auto;
+  }
+
+  thead {
+    display: table-header-group !important;
+  }
+
+  tfoot {
+    display: table-footer-group !important;
+  }
+
+  tr,
+  .print-avoid-break {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+}
